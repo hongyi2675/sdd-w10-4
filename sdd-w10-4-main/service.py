@@ -62,7 +62,12 @@ def claim(db_path, item_id, claimer):
 
 def stats(db_path):
     """各類別統計。"""
-    return _result(True, "各類別統計", {"rows": repo.category_stats(db_path)})
+    rows = repo.category_stats(db_path)
+
+    for row in rows:
+        row["已認領"] = repo.count_claimed_by_category(db_path, row["類別"])
+
+    return _result(True, "各類別統計", {"rows": rows})
 
 
 def handle_message(db_path, user_text, claimer, ask_fn):
