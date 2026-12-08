@@ -26,3 +26,12 @@ def test_w12_count_waiting(sample_db):
     assert service.count_waiting(sample_db) == 3
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
+@pytest.mark.parametrize("claim_ids, expected", [
+    ([], 3),
+    ([1], 2),
+    ([1, 2], 1),
+])
+def test_w12_count_waiting_after_claims(sample_db, claim_ids, expected):
+    for item_id in claim_ids:
+        service.claim(sample_db, item_id, "小明")
+    assert service.count_waiting(sample_db) == expected
