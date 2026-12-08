@@ -22,6 +22,7 @@ def test_claim(sample_db, item_id, claimer, expected_ok):
 
 
 # ---------------- 第一輪：請從這裡開始加 ----------------
-
+def test_w12_count_waiting(sample_db):
+    assert service.count_waiting(sample_db) == 3
 
 # ---------------- 第二輪：邊界與錯誤情況 ----------------
